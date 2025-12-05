@@ -1,6 +1,5 @@
 import React from "react";
-import { View, Text, StyleSheet } from "react-native";
-import Icon from "react-native-vector-icons/Feather";
+import { View, Text, StyleSheet, Switch } from "react-native";
 import { COLORS } from "../theme/colors";
 
 export default function SettingsScreen() {
@@ -8,18 +7,17 @@ export default function SettingsScreen() {
     <View style={styles.container}>
       <Text style={styles.header}>Settings</Text>
 
-      <View style={styles.item}>
-        <Icon name="moon" size={20} color={COLORS.primary} />
+      <View style={styles.row}>
         <Text>Dark Mode</Text>
+        <Switch />
       </View>
 
-      <View style={styles.item}>
-        <Icon name="bell" size={20} color={COLORS.primary} />
+      <View style={styles.row}>
         <Text>Notifications</Text>
+        <Switch />
       </View>
 
-      <View style={styles.item}>
-        <Icon name="download" size={20} color={COLORS.primary} />
+      <View style={styles.row}>
         <Text>Export Data</Text>
       </View>
     </View>
@@ -27,15 +25,14 @@ export default function SettingsScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { padding: 20, flex: 1, backgroundColor: COLORS.bg },
-  header: { fontSize: 26, fontWeight: "700" },
-  item: {
+  container: { padding: 20 },
+  header: { fontSize: 26, fontWeight: "bold" },
+  row: {
     flexDirection: "row",
-    gap: 15,
-    alignItems: "center",
+    justifyContent: "space-between",
     padding: 18,
-    backgroundColor: COLORS.card,
-    borderRadius: 12,
     marginTop: 15,
+    backgroundColor: COLORS.card,
+    borderRadius: 14,
   },
 });
